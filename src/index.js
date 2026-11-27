@@ -15,14 +15,14 @@ addAboutToDOM()
 const HIDDEN_CLASS_NAME = 'display-none'
 
 function toggleForecast() {
-  const forecast = document.getElementById('forecast')
-  if (forecast === null) return
+    const forecast = document.getElementById('forecast')
+    if (forecast === null) return
 
-  if (forecast.classList.contains(HIDDEN_CLASS_NAME)) {
-    forecast.classList.remove(HIDDEN_CLASS_NAME)
-  } else {
-    forecast.classList.add(HIDDEN_CLASS_NAME)
-  }
+    if (forecast.classList.contains(HIDDEN_CLASS_NAME)) {
+        forecast.classList.remove(HIDDEN_CLASS_NAME)
+    } else {
+        forecast.classList.add(HIDDEN_CLASS_NAME)
+    }
 }
 
 window.toggleForecast = toggleForecast

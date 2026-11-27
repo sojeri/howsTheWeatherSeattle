@@ -53,6 +53,8 @@ function addWeatherToDOM(blob, fetchStartTime) {
 
 function handleCustomLocations(blob) {
     if (window.custom_location) {
+        // TODO: support grabbing lat/long from browser URL too
+        // eg incheon 37.461°, 126.705° should work, but kr+5 digit zip does not
         window.latitude = blob.coord.lat
         window.longitude = blob.coord.lon
         window.location_saved = true

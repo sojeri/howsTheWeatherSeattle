@@ -31,11 +31,6 @@
         "scssify": "^4.0.0",
         "watchify": "^4.0.0"
     },
-    "husky": {
-        "hooks": {
-            "pre-commit": "pretty-quick --staged"
-        }
-    },
     "keywords": [
         "seattle",
         "weather",

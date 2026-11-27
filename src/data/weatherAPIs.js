@@ -29,10 +29,10 @@ const MOON_BASE_URL = 'https://api.sunrise-sunset.org/v2'
 const MOON_ENDPOINT = `${MOON_BASE_URL}?lat=${SEATTLE_LAT}&lng=${SEATTLE_LONG}`
 
 const FALLBACK_MOON = {
-    "moonrise": "2026-11-27T21:02:56+01:00",
-    "moonset": "2026-11-27T11:21:01+01:00",
-    "moon_phase": "Waning Gibbous",
-    "moon_illumination": 88.33,
+    moonrise: '2026-11-27T21:02:56+01:00',
+    moonset: '2026-11-27T11:21:01+01:00',
+    moon_phase: 'Waning Gibbous',
+    moon_illumination: 88.33,
 }
 
 function getMoonUrl(lat, long) {

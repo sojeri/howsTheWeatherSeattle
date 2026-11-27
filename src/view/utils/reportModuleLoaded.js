@@ -18,12 +18,7 @@ function removeLoadingPanel() {
 
 let loadedModules = { weather: false, moon: false }
 
-const REQUIRED_MODULES = [
-    'weather',
-    'moon',
-    'aqi',
-    'uv',
-]
+const REQUIRED_MODULES = ['weather', 'moon', 'aqi', 'uv']
 
 function reportModuleLoaded(moduleName) {
     loadedModules[moduleName] = true
