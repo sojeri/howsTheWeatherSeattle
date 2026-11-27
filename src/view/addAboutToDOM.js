@@ -30,8 +30,7 @@ function createElement({ elementType, content }) {
         return null
     }
 
-    var element = document.createElement(elementType)
-
+    const element = document.createElement(elementType)
     if (content && canElementHaveContent(elementType)) {
         element.innerHTML = content
     }
@@ -40,7 +39,7 @@ function createElement({ elementType, content }) {
 }
 
 function createElementWithAttributes({ elementType, attributes, content }) {
-    var element = createElement({ elementType, content })
+    const element = createElement({ elementType, content })
     if (!attributes) return element
 
     Object.keys(attributes).forEach(key => {
@@ -51,30 +50,33 @@ function createElementWithAttributes({ elementType, attributes, content }) {
 }
 
 function addAboutLinksToDOM() {
-    var outerDiv = createElementWithAttributes({
+    const outerDiv = createElementWithAttributes({
         elementType: 'div',
         attributes: { id: 'about-links', style: 'display: none;' },
     })
 
-    var projectLink = createElementWithAttributes({
+    const projectLink = createElementWithAttributes({
         elementType: 'a',
         attributes: {
             href: 'https://github.com/sojeri/howsTheWeatherSeattle',
-            title: 'about this weather widget',
+            tabindex: '2',
         },
         content: 'about widget',
     })
 
-    var landingPageLink = createElementWithAttributes({
+    const landingPageLink = createElementWithAttributes({
         elementType: 'a',
-        attributes: { href: 'https://sojeri.github.io/', title: 'Go back to landing page' },
+        attributes: {
+            href: 'https://sojeri.github.io/',
+            tabindex: '3',
+        },
         content: 'landing page',
     })
 
     outerDiv.appendChild(projectLink)
     outerDiv.appendChild(landingPageLink)
 
-    var theBody = document.getElementsByTagName('body')[0]
+    const theBody = document.getElementsByTagName('body')[0]
 
     theBody.appendChild(outerDiv)
 
@@ -84,7 +86,7 @@ function addAboutLinksToDOM() {
 
 function displayAboutLinks() {
     // grab about links from page
-    var aboutLinks = document.getElementById('about-links')
+    const aboutLinks = document.getElementById('about-links')
 
     // remove style preventing them from display
     aboutLinks.setAttribute('style', '')

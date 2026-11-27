@@ -1,27 +1,16 @@
 const addMoonToDOM = require('../view/addMoonToDOM')
-const { MOON_ENDPOINT, REPLACE, FALLBACK_MOON, getMoonUrl } = require('./weatherAPIs')
+const {
+    MOON_ENDPOINT, FALLBACK_MOON, getMoonUrl,
+} = require('./weatherAPIs')
 const fetchJsonResource = require('./fetchJsonResource')
+const logError = require('./utils/logError')
 
-function getDateParam(date) {
-    const year = date.getUTCFullYear().toString()
-    const month = (date.getUTCMonth() + 1).toString() // js 0 index month
-    const day = date.getUTCDate().toString()
-
-    let param = year.toString()
-    if (month.length < 2) param += '0'
-    param += month
-    if (day.length < 2) param += '0'
-    param += day
-
-    return param
-}
-
-let moonURI = MOON_ENDPOINT
+let moonUri = MOON_ENDPOINT
 
 function loadMoon() {
     if (window.custom_location) {
         if (window.location_saved) {
-            moonURI = getMoonUrl(window.latitude, window.longitude)
+            moonUri = getMoonUrl(window.latitude, window.longitude)
             actuallyLoadMoon()
         } else {
             setTimeout(loadMoon, 100)
@@ -32,22 +21,17 @@ function loadMoon() {
 }
 
 function actuallyLoadMoon() {
-    const date = getDateParam(new Date(Date.now()))
-    
-    // RIP solunar ;_;
-    // TODO: find new moon API
-    console.error('RIP solunar.org moon API. using fallback hard-coded moon data for now.');
-    return useFallbackMoon(); 
-
-    // fetchJsonResource(moonURI.replace(REPLACE, date), addMoonToDOM, useFallbackMoon, isSuccessfulReponseBody)
-}
-
-function isSuccessfulReponseBody(blob) {
-    return blob && blob.moonPhase
-}
-
-function useFallbackMoon() {
-    return addMoonToDOM(FALLBACK_MOON)
+    fetchJsonResource(
+        moonUri,
+        addMoonToDOM,
+        () => {
+            logError(
+                'Failed to retrieve moon data. Using fallback blob which does not reflect current state.'
+            )
+            addMoonToDOM(FALLBACK_MOON)
+        },
+        blob => blob !== undefined
+    )
 }
 
 module.exports = loadMoon

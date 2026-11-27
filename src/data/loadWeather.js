@@ -1,5 +1,5 @@
 const addWeatherToDOM = require('../view/addWeatherToDOM')
-const { WEATHER_ENDPOINT, FALLBACK_WEATHER, getWeatherUrl } = require('./weatherAPIs')
+const { WEATHER_ENDPOINT, FALLBACK_WEATHER, getWeatherUrl, } = require('./weatherAPIs')
 const fetchJsonResource = require('./fetchJsonResource')
 const getCustomParams = require('./getCustomParams')
 const logError = require('./utils/logError')

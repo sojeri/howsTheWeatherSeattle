@@ -7,6 +7,9 @@
     z-index: variables.$absoluteForegroundLayer;
     background-color: variables.$transparentLightGreen;
     text-align: center;
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 1rem;
 }
 
 #about-links a {

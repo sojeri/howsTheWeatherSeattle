@@ -10,6 +10,7 @@
     --base-width: 200px;
     --light-position: 120px;
     --light-size: 70px;
+    --trigger-button-height: 2rem;
 }
 
 @media all and (max-width: 992px) {
@@ -28,20 +29,55 @@
     --weather-width: var(--frame-width);
 }
 
-.frame {
+.frame, #forecast-trigger, #forecast {
     position: absolute;
-    top: 50%;
+    top: 4rem;
     left: 50%;
     width: var(--frame-width);
-    height: var(--frame-width);
-    margin-top: calc(-1 * var(--half-frame-width));
     margin-left: calc(-1 * var(--half-frame-width));
+}
+
+.frame {
+    height: var(--frame-width);
     border-radius: 2px;
     box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.2);
     overflow: hidden;
     font-family: 'Droid Sans', Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+#forecast-trigger {
+    display: none;
+    background: variables.$veryDarkGreyBlue;
+    color: variables.$white;
+    cursor: pointer;
+    margin-top: var(--frame-width);
+    height: var(--trigger-button-height);
+    border: 0;
+    font-weight: bold;
+}
+
+#forecast-trigger:hover, #forecast-trigger:focus {
+    background: variables.$veryDarkGreyGreen;
+    color: variables.$white;
+}
+
+#forecast {
+    display: flex;
+    flex-flow: column nowrap;
+    margin-top: calc(var(--frame-width) + var(--trigger-button-height));
+}
+
+#forecast.display-none {
+    display: none;
+}
+
+.forecast {
+  width: var(--frame-width);
+  height: calc(var(--frame-width) / 4);
+  border: 0.1rem solid variables.$black;
+  background: variables.$yellow;
 }
 
 .center {
