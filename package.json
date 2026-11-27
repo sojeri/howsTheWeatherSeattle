@@ -12,7 +12,15 @@
         "todo": "notes"
     },
     "engines": {
-        "node": "^21"
+        "node": "^22"
+    },
+    "resolutions": {
+        "brace-expansion": "^1.1.19",
+        "immutable": "^5.1.8",
+        "pbkdf2": "^3.1.7",
+        "qs": "^6.16.1",
+        "shell-quote": "^1.9.0",
+        "source-map-js": "^1.2.2"
     },
     "devDependencies": {
         "browserify": "^17.0.0",
