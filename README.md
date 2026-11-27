@@ -12,6 +12,24 @@ Note that you will always get the Seattle skyline but aren't actually stuck with
 
 In case you need it, [here is a list of country codes](https://www.iban.com/country-codes). (Use the 2 letter / alpha 2 designation with this app.)
 
+## What APIs are being used?
+
+API endpoint                    | what data I get from it
+--------------------------------|------------------------
+https://api.openweathermap.org/data/2.5/weather       | most current weather info
+https://api.openweathermap.org/data/2.5/air_pollution | air quality index only
+https://www.openuv.io/                                | ultraviolet index only
+https://api.sunrise-sunset.org/v2                     | moon data including moonrise and moonset
+
+### What am I faking?
+
+data that isn't from API (yet?)   | what's being done instead or what affect does this have on the accuracy of data in the app
+----------------------------------|------------------------------------------------------------------------------
+ANY of the above APIs if they hit usage limits | I am on free plans, so if my little seattle skyline actually gets real usage, it would fall back to hard-coded API results. this should be pretty visually apparent in the weather data, since it would show 52F and snowing.
+elevation (needed for UV index)   | API defaults to sea level, so the farther a location is from that, the farther the UV index is off. this biases the UV index down, eg farther from sea level, the sun is more powerful and UV index higher.
+great wheel open (lit & spinning) | using hard-coded values & comparing that against local times for the latitude/longitude. or... it might be UTC server time. I need to investigate.
+
+
 ## What even is this?
 
 Inspired by the 100 days of CSS challenge -- specifically, inspired by day 9 -- I wanted to make a little widget that shows the current state of Seattle's weather.

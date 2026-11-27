@@ -22,8 +22,9 @@ function getWeatherUrl(zip, units, country) {
     return `${WEATHER_BASE_URL}zip=${zip},${country}&units=${units}&appid=${OWM_APPID}`
 }
 
-// ?lat=36.7201600&lng=-4.4203400
-// https://randomapi.dev/apis/moon
+// TODO: consider using this API for sunrise/sunset data too
+//       it has cool stuff like golden hour, so more reactions can be added to the display! :]
+// https://sunrise-sunset.org/api
 const MOON_BASE_URL = 'https://api.sunrise-sunset.org/v2'
 const MOON_ENDPOINT = `${MOON_BASE_URL}?lat=${SEATTLE_LAT}&lng=${SEATTLE_LONG}`
 
