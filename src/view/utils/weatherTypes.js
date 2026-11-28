@@ -1,4 +1,4 @@
-let supportedWeather = {
+const supportedWeather = {
     clear: 'clear',
     clouds: 'clouds',
     storm: 'storm',
@@ -10,9 +10,9 @@ let supportedWeather = {
     wind: 'wind',
 }
 
-let rainyTypes = [supportedWeather.rain, supportedWeather.snow, supportedWeather.storm]
+const rainyTypes = [supportedWeather.rain, supportedWeather.snow, supportedWeather.storm]
 
-let cloudyTypes = [
+const cloudyTypes = [
     supportedWeather.clouds,
     supportedWeather.mist,
     supportedWeather.smoke,
@@ -20,7 +20,7 @@ let cloudyTypes = [
     ...rainyTypes,
 ]
 
-let severity = {
+const severity = {
     light: 1,
     medium: 2,
     heavy: 3,

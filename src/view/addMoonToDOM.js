@@ -31,21 +31,21 @@ const phases = {
 function getPhase(phase, illumination) {
     switch (phase) {
         case 'Waxing Crescent':
-            return illumination < 0.1 ? phases.new : phases.waxingCrescent
+            return illumination < 10 ? phases.new : phases.waxingCrescent
         case 'First Quarter':
-            return illumination < 0.35 ? phases.waxingCrescent : phases.firstQuarter
+            return illumination < 35 ? phases.waxingCrescent : phases.firstQuarter
         case 'Waxing Gibbous':
-            return illumination < 0.6 ? phases.firstQuarter : phases.waxingGibbous
+            return illumination < 60 ? phases.firstQuarter : phases.waxingGibbous
         case 'Full Moon':
-            return illumination < 0.85 ? phases.waxingGibbous : phases.full
+            return illumination < 85 ? phases.waxingGibbous : phases.full
         case 'Waning Gibbous':
-            return illumination > 0.9 ? phases.full : phases.waningGibbous
+            return illumination > 90 ? phases.full : phases.waningGibbous
         case 'Third Quarter':
-            return illumination > 0.65 ? phases.waningGibbous : phases.thirdQuarter
+            return illumination > 65 ? phases.waningGibbous : phases.thirdQuarter
         case 'Waning Crescent':
-            return illumination > 0.4 ? phases.thirdQuarter : phases.waningCrescent
+            return illumination > 40 ? phases.thirdQuarter : phases.waningCrescent
         case 'New Moon':
-            return illumination > 0.15 ? phases.waningCrescent : phases.new
+            return illumination > 15 ? phases.waningCrescent : phases.new
         default:
             throw new Error('unrecognized moon phase')
     }

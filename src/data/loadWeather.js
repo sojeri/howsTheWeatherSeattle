@@ -8,12 +8,11 @@ let weatherURI = WEATHER_ENDPOINT
 
 function handleUrlOverrides() {
     const customParams = getCustomParams()
+    if (customParams === undefined) return
 
-    if (customParams) {
-        weatherURI = getWeatherUrl(customParams.zip, customParams.units, customParams.country)
-        window.custom_location = true
-        window.is_metric = customParams.units == 'metric'
-    }
+    weatherURI = getWeatherUrl(customParams)
+    window.custom_location = true
+    window.is_metric = customParams.units == 'metric'
 }
 
 function loadWeather() {

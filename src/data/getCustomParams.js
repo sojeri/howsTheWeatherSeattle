@@ -1,58 +1,27 @@
+const sanitizeNum = numStr => Number(numStr)
+const doNothing = val => val
+
+function getParam(params, field, { altField, sanitizeCb = doNothing, nullValue = null }) {
+    let value = params.get(field)
+    if (value === null && altField !== undefined) value = params.get(altField)
+
+    if (typeof sanitizeCb === 'function') return sanitizeCb(value)
+    if (value === null) return nullValue
+    return value
+}
+
 function getCustomParams() {
-    const urlParams = getUrlParams()
+    const urlParams = new URLSearchParams(window.location.search)
     if (urlParams) {
-        let zip = getZipIfPresent(urlParams)
-        zip = zip == undefined ? '98108' : zip
+        const zip = getParam(urlParams, 'zip', { nullValue: '98108' })
+        const country = getParam(urlParams, 'country', { nullValue: 'us' })
+        const latitude = getParam(urlParams, 'latitude', { altField: 'lat', sanitizeCb: sanitizeNum })
+        const longitude = getParam(urlParams, 'longitude', { altField: 'long', sanitizeCb: sanitizeNum })
 
-        let units = getUnitsIfPresent(urlParams)
-        units = units == 'metric' ? 'metric' : 'imperial'
+        let units = urlParams.get('units')
+        units = units !== null && units === 'metric' ? 'metric' : 'imperial'
 
-        let country = getCountryIfPresent(urlParams)
-        country = country ? country : 'us'
-
-        return {
-            zip: zip,
-            units: units,
-            country: country,
-        }
-    }
-}
-
-function getUrlParams() {
-    let urlParts = window.location.href.split('?')
-    if (urlParts.length > 1) {
-        urlParts = urlParts[1].split('&')
-
-        if (urlParts.length > 0) {
-            let params = {}
-
-            urlParts.forEach(unit => {
-                keyValues = unit.split('=') // eg, zip=98116
-                params[keyValues[0]] = keyValues[1] // eg params.zip = 98116
-            })
-
-            return params
-        }
-    }
-}
-
-function getZipIfPresent(params) {
-    if (params.zip) {
-        return params.zip
-    }
-}
-
-function getUnitsIfPresent(params) {
-    if (params.units) {
-        if (params.units == 'metric' || params.units == 'imperial') {
-            return params.units
-        }
-    }
-}
-
-function getCountryIfPresent(params) {
-    if (params.country) {
-        return params.country
+        return { zip, units, country, latitude, longitude }
     }
 }
 

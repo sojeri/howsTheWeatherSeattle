@@ -2,13 +2,23 @@
 
 [Live link.](https://sojeri.github.io/howsTheWeatherSeattle)
 
-Note that you will always get the Seattle skyline but aren't actually stuck with our weather. You can override the default location (& also units if you prefer metric!) with URL params. Use `zip=your-favorite-postal-code` to get weather for a different location. The weather API backing this uses country code us by default, so if your zip is outside the US you'll need to add a country code, eg `country=cn`. Use `units=metric` to get degrees Celsius rather than Farenheit.
+Note that you will always get the Seattle skyline but aren't actually stuck with our weather. You can override the default location (& also units if you prefer metric!) with URL params. Use `zip=your-favorite-postal-code` or `latitude=###&longitude=###` (or `lat`/`long`) to get weather for a different location. The weather API backing this uses country code us by default, so if your zip is outside the US you'll need to add a country code, eg `country=cn`. Use `units=metric` to get degrees Celsius rather than Farenheit.
 
-[Eg, Calgary, AB, Canada.](https://sojeri.github.io/howsTheWeatherSeattle?zip=T2H&country=ca&units=metric)
+Examples using zip:
 
-[Eg, Berlin, DE](https://sojeri.github.io/howsTheWeatherSeattle?zip=10117&country=de&units=metric)
+- [Calgary, AB, Canada.](https://sojeri.github.io/howsTheWeatherSeattle?zip=T2H&country=ca&units=metric)
 
-[Eg, Taitoku, Tokyo, Japan](https://sojeri.github.io/howsTheWeatherSeattle?zip=111-0032&country=jp&units=metric)
+- [Berlin, DE](https://sojeri.github.io/howsTheWeatherSeattle?zip=10117&country=de&units=metric)
+
+- [Taitoku, Tokyo, Japan](https://sojeri.github.io/howsTheWeatherSeattle?zip=111-0032&country=jp&units=metric)
+
+Examples using lat/long coordinates:
+
+- [Jose P Rizal Bridge, Seattle, US (location from which where the skyline view is based)](https://sojeri.github.io/howsTheWeatherSeattle?latitude=47.594&longitude=-122.317)
+
+- [Incheon, Korea](https://sojeri.github.io/howsTheWeatherSeattle?lat=37.461&long=126.705&units=metric)
+
+- [Medellin, Colombia](https://sojeri.github.io/howsTheWeatherSeattle?lat=6.27708&long=-75.54966)
 
 In case you need it, [here is a list of country codes](https://www.iban.com/country-codes). (Use the 2 letter / alpha 2 designation with this app.)
 

@@ -5,10 +5,10 @@ const minLoadTimeInMs = 500
 // TODO: support max load time ms?
 
 function removeLoadingPanel() {
-    let next = () => {
+    const next = () => {
         addClass(document.getElementById('loading'), 'loaded')
     }
-    let msSinceModuleLoad = Date.now() - moduleLoadTime
+    const msSinceModuleLoad = Date.now() - moduleLoadTime
     if (msSinceModuleLoad >= minLoadTimeInMs) {
         next()
     } else {

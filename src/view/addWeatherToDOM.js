@@ -11,14 +11,14 @@ const reportModuleLoaded = require('./utils/reportModuleLoaded')
 function addWeatherToDOM(blob, fetchStartTime) {
     handleCustomLocations(blob)
 
-    let weatherElement = document.getElementById('weather')
+    const weatherElement = document.getElementById('weather')
     require('./styles/sun-and-moon.scss')
 
     if (isGreatWheelOpen(blob.dt, blob.timezone)) {
         addClass(weatherElement, 'greatWheelOpen')
     }
 
-    let { baseWeatherType, weatherModifier } = getWeatherClassName(blob.weather[0].id)
+    const { baseWeatherType, weatherModifier } = getWeatherClassName(blob.weather[0].id)
 
     addClass(weatherElement, baseWeatherType)
 

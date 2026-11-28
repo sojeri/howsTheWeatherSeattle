@@ -18,8 +18,11 @@ const FALLBACK_WEATHER = {
     dt: 4,
 }
 
-function getWeatherUrl(zip, units, country) {
-    return `${WEATHER_BASE_URL}zip=${zip},${country}&units=${units}&appid=${OWM_APPID}`
+function getWeatherUrl(params) {
+    if (params.latitude !== undefined && params.longitude !== undefined) {
+        return `${WEATHER_BASE_URL}lat=${params.latitude}&lon=${params.longitude}&units=${params.units}&appid=${OWM_APPID}`
+    }
+    return `${WEATHER_BASE_URL}zip=${params.zip},${params.country}&units=${params.units}&appid=${OWM_APPID}`
 }
 
 // TODO: consider using this API for sunrise/sunset data too

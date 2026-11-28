@@ -27,6 +27,8 @@ function addWindDirection(weatherElement, windDegrees, noAnimations) {
     }
 }
 
+// TODO: handle mi/hr vs km/hr, but first figure out why OWM seems to return larger wind values on imperial?
+//       mi/hr should be a smaller number than km/hr, so something seems off with the API response
 function addWindToDOM(weatherElement, wind, isDataOnly) {
     if (!wind.speed && wind.speed !== 0) {
         document.getElementByClass('wind').innerHTML = ''
