@@ -1,7 +1,7 @@
 {
     "name": "hows-the-weather-seattle",
     "description": "A widget that shows the current state of Seattle's weather. Supports query params to override weather location, but will always display Seattle skyline as viewed from N Beacon Hill (Dr. Jose Rizal park).",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "main": "index.html",
     "scripts": {
         "build": "browserify ./src/index.js -t scssify -o ./dist/bundle.js",
@@ -9,14 +9,20 @@
         "postinstall": "yarn build & yarn audit",
         "prepare": "husky",
         "pretty": "prettier --write '{src,test}/{,**/}*.js'",
+        "test": "mocha '**/*test.js' --reporter nyan --ignore 'node_modules/**'",
+        "test:verbose": "mocha '**/*test.js' --ignore 'node_modules/**'",
+        "t": "npm run --silent test",
+        "tv": "npm run --silent test:verbose",
         "todo": "notes"
     },
     "engines": {
-        "node": "^22"
+        "node": ">=22.23.4"
     },
     "resolutions": {
         "brace-expansion": "^1.1.19",
+        "glob": "^14.0.2",
         "immutable": "^5.1.8",
+        "minimatch": "^11.0.1",
         "pbkdf2": "^3.1.7",
         "qs": "^6.16.1",
         "shell-quote": "^1.9.0",
@@ -25,10 +31,12 @@
     "devDependencies": {
         "browserify": "^17.0.0",
         "husky": "^9.0.0",
+        "mocha": "^12.0.0",
         "notes": "^0.0.4",
         "prettier": "^3.0.0",
         "pretty-quick": "^4.0.0",
         "scssify": "^4.0.0",
+        "sinon": "^21.0.0",
         "watchify": "^4.0.0"
     },
     "keywords": [
@@ -36,7 +44,7 @@
         "weather",
         "css",
         "openweathermap",
-        "solunar",
+        "sunrisesunset",
         "100days",
         "github-pages"
     ],

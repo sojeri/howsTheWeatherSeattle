@@ -1,0 +1,72 @@
+const assert = require('assert')
+const sinon = require('sinon')
+const getCustomParams = require('../../src/data/getCustomParams')
+const windowModule = require('../../src/data/utils/getWindowLocation')
+
+describe('getCustomParams', () => {
+    it('returns specified value for __country__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?country=potato' })
+        const result = getCustomParams()
+        assert.equal(result.country, 'potato')
+        windowModule.getWindowLocation.restore()
+    })
+    it('returns specified value for __zip__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?zip=potato' })
+        const result = getCustomParams()
+        assert.equal(result.zip, 'potato')
+        windowModule.getWindowLocation.restore()
+    })
+    it('returns specified supported value for __units__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?units=metric' })
+        const result = getCustomParams()
+        assert.equal(result.units, 'metric')
+        windowModule.getWindowLocation.restore()
+    })
+    it('returns `imperial` instead of unsupported specified value for __units__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?units=potato' })
+        const result = getCustomParams()
+        assert.equal(result.units, 'imperial')
+        windowModule.getWindowLocation.restore()
+    })
+    it('returns specified numeric value for __lat/long__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?latitude=123&longitude=-123' })
+        const result = getCustomParams()
+        assert.equal(result.latitude, 123)
+        assert.equal(result.longitude, -123)
+        windowModule.getWindowLocation.restore()
+    })
+    it('returns null instead of specified non-numeric value for __lat/long__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?latitude=potato&longitude=%20' })
+        const result = getCustomParams()
+        assert.equal(result.latitude, null)
+        assert.equal(result.longitude, null)
+        windowModule.getWindowLocation.restore()
+    })
+    describe('non presence in query params', () => {
+        it('returns `us` for country when not present', () => {
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            const result = getCustomParams()
+            assert.equal(result.country, 'us')
+            windowModule.getWindowLocation.restore()
+        })
+        it('returns `98108` for zip when not present', () => {
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            const result = getCustomParams()
+            assert.equal(result.zip, '98108')
+            windowModule.getWindowLocation.restore()
+        })
+        it('returns `imperial` for units when not present', () => {
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            const result = getCustomParams()
+            assert.equal(result.units, 'imperial')
+            windowModule.getWindowLocation.restore()
+        })
+        it('returns null for lat/long when not present', () => {
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            const result = getCustomParams()
+            assert.equal(result.latitude, null)
+            assert.equal(result.longitude, null)
+            windowModule.getWindowLocation.restore()
+        })
+    })
+})

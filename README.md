@@ -72,7 +72,16 @@ To see random notes I've left for myself
 yarn todo
 ```
 
-To run the tests, you'll have to write some first. Poor choices that will come back to haunt me include.... @\_@
+To run what few tests exist
+
+```
+yarn test
+```
+
+or
+```
+yarn test:verbose
+```
 
 To see my loose to do list:
 
