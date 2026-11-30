@@ -40,7 +40,7 @@ function getPhase(phase, illumination) {
             return illumination < 85 ? phases.waxingGibbous : phases.full
         case 'Waning Gibbous':
             return illumination > 90 ? phases.full : phases.waningGibbous
-        case 'Third Quarter':
+        case 'Last Quarter':
             return illumination > 65 ? phases.waningGibbous : phases.thirdQuarter
         case 'Waning Crescent':
             return illumination > 40 ? phases.thirdQuarter : phases.waningCrescent
