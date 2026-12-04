@@ -6,7 +6,11 @@ const WEATHER_BASE_URL = 'https://api.openweathermap.org/data/2.5/weather?'
 // https://openweathermap.org/current
 const WEATHER_ENDPOINT = `${WEATHER_BASE_URL}lat=${SEATTLE_LAT}&lon=${SEATTLE_LONG}&units=imperial&appid=${OWM_APPID}`
 const FALLBACK_WEATHER = {
-    weather: [{ id: 601 }],
+    coord: {
+        lat: SEATTLE_LAT,
+        // lon: SEATTLE_LONG,
+    },
+    clouds: { all: 100 },
     wind: { speed: 15, deg: 90 },
     main: {
         humidity: 84,
@@ -14,8 +18,56 @@ const FALLBACK_WEATHER = {
         temp_min: 39,
         temp_max: 61,
     },
+    weather: [{ id: 601 }],
     sys: { sunrise: 1, sunset: 3 },
     dt: 4,
+}
+// alt
+// {"coord":{"lon":-75.5497,"lat":6.2771},"weather":[{"id":701,"main":"Mist","description":"mist","icon":"50n"}],"base":"stations","main":{"temp":67.37,"feels_like":67.51,"temp_min":66.72,"temp_max":68.5,"pressure":1016,"humidity":79,"sea_level":1016,"grnd_level":798},"visibility":1700,"wind":{"speed":4.61,"deg":20},"clouds":{"all":75},"dt":1796345860,"sys":{"type":2,"id":2135506,"country":"CO","sunrise":1796295530,"sunset":1796337934},"timezone":-18000,"id":3688889,"name":"Berlín","cod":200}
+const NEW_FALLBACK_WEATHER = {
+    base: 'stations',
+    clouds: {
+        all: 100,
+    },
+    cod: 200,
+    coord: {
+        lat: 52.5161,
+        lon: 13.3873,
+    },
+    dt: 1796344689,
+    id: 0,
+    main: {
+        feels_like: 1.32,
+        grnd_level: 1035,
+        humidity: 86,
+        pressure: 1040,
+        sea_level: 1040,
+        temp: 2.75,
+        temp_max: 3.43,
+        temp_min: 0.79,
+    },
+    name: 'Berlin',
+    sys: {
+        country: 'DE',
+        id: 2033447,
+        sunrise: 1796367516,
+        sunset: 1796396095,
+        type: 2,
+    },
+    timezone: 3600,
+    visibility: 10000,
+    weather: [
+        {
+            description: 'overcast clouds',
+            icon: '04n',
+            id: 804,
+            main: 'Clouds',
+        },
+    ],
+    wind: {
+        deg: 70,
+        speed: 1.54,
+    },
 }
 
 function getWeatherUrl(params) {
@@ -32,12 +84,6 @@ const MOON_BASE_URL = 'https://api.sunrise-sunset.org/v2'
 const MOON_ENDPOINT = `${MOON_BASE_URL}?lat=${SEATTLE_LAT}&lng=${SEATTLE_LONG}`
 
 const FALLBACK_MOON = {
-    moonrise: '2026-11-27T21:02:56+01:00',
-    moonset: '2026-11-27T11:21:01+01:00',
-    moon_phase: 'Waning Gibbous',
-    moon_illumination: 88.33,
-}
-const FALLBACK_MOON_FULL = {
     date: '2026-01-15',
     tzid: 'Europe/Madrid',
     utc_offset: '+01:00',

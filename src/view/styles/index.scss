@@ -13,6 +13,30 @@
     --trigger-button-height: 2rem;
 }
 
+body {
+    font-family: 'Droid Sans', 'Verdana', sans-serif;
+}
+
+table, tbody, tr {
+    width: 100%;
+}
+
+tr {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+th {
+    text-align: left;
+    min-width: 25%;
+}
+
+p {
+    margin-top: 0;
+}
+
 @media all and (max-width: 992px) {
     :root {
         --frame-width: 400px;
@@ -20,6 +44,11 @@
         --base-width: 100px;
         --light-position: 60px;
         --light-size: 50px;
+    }
+    
+    tr {
+        flex-flow: row wrap;
+        justify-content: space-between;
     }
 }
 
@@ -29,7 +58,7 @@
     --weather-width: var(--frame-width);
 }
 
-.frame, #forecast-trigger, #forecast {
+.frame, #more-info-trigger, #more-info, #forecast-trigger, #forecast {
     position: absolute;
     top: 4rem;
     left: 50%;
@@ -47,29 +76,36 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
-#forecast-trigger {
-    display: none;
+.frame-button {
     background: variables.$veryDarkGreyBlue;
     color: variables.$white;
     cursor: pointer;
     margin-top: var(--frame-width);
     height: var(--trigger-button-height);
-    border: 0;
     font-weight: bold;
 }
 
-#forecast-trigger:hover, #forecast-trigger:focus {
+.frame-button:hover, .frame-button:focus {
+    border: 0.1rem solid variables.$white;
     background: variables.$veryDarkGreyGreen;
     color: variables.$white;
 }
 
-#forecast {
+#forecast-trigger {
+    display: none;
+}
+
+#forecast, #more-info {
     display: flex;
     flex-flow: column nowrap;
     margin-top: calc(var(--frame-width) + var(--trigger-button-height));
 }
 
-#forecast.display-none {
+#forecast.display-none, #more-info.display-none {
+    display: none;
+}
+
+.display-none {
     display: none;
 }
 
@@ -154,6 +190,16 @@
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.loading-status {
+    height: var(--frame-width);
+    width: var(--frame-width);
+    display: flex;
+    flex-flow: column;
+    padding: 1rem;
+    gap: 1rem;
+    box-sizing: border-box;
 }
 
 .clouds,

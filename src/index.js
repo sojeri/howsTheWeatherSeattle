@@ -13,16 +13,17 @@ loadUvIndex()
 addAboutToDOM()
 
 const HIDDEN_CLASS_NAME = 'display-none'
+function toggle(viewName) {
+    if (typeof viewName !== 'string') return
 
-function toggleForecast() {
-    const forecast = document.getElementById('forecast')
-    if (forecast === null) return
+    const element = document.getElementById(viewName)
+    if (element === null) return
 
-    if (forecast.classList.contains(HIDDEN_CLASS_NAME)) {
-        forecast.classList.remove(HIDDEN_CLASS_NAME)
+    if (element.classList.contains(HIDDEN_CLASS_NAME)) {
+        element.classList.remove(HIDDEN_CLASS_NAME)
     } else {
-        forecast.classList.add(HIDDEN_CLASS_NAME)
+        element.classList.add(HIDDEN_CLASS_NAME)
     }
 }
 
-window.toggleForecast = toggleForecast
+window.toggle = toggle

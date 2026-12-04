@@ -8,7 +8,7 @@ const isGreatWheelOpen = require('./utils/isGreatWheelOpen')
 const weather = require('./utils/weatherTypes')
 const reportModuleLoaded = require('./utils/reportModuleLoaded')
 
-function addWeatherToDOM(blob, fetchStartTime) {
+function addWeatherToDOM(blob, errorInfo) {
     handleCustomLocations(blob)
 
     const weatherElement = document.getElementById('weather')
@@ -42,7 +42,7 @@ function addWeatherToDOM(blob, fetchStartTime) {
 
     addWeatherDataToDOM(blob.main)
 
-    reportModuleLoaded('weather')
+    reportModuleLoaded('weather', blob, errorInfo)
 }
 
 /**
@@ -50,11 +50,8 @@ function addWeatherToDOM(blob, fetchStartTime) {
  * the moon API request needs lat/long values, which aren't
  * available until the weather API returns them.
  */
-
 function handleCustomLocations(blob) {
     if (window.custom_location) {
-        // TODO: support grabbing lat/long from browser URL too
-        // eg incheon 37.461°, 126.705° should work, but kr+5 digit zip does not
         window.latitude = blob.coord.lat
         window.longitude = blob.coord.lon
         window.location_saved = true

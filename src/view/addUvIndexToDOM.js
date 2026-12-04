@@ -21,7 +21,7 @@ function addUvIndexToDOM(blob) {
         document.getElementById('uv-description').innerHTML = description
     }
 
-    reportModuleLoaded('uv')
+    reportModuleLoaded('uv', blob)
 }
 
 module.exports = addUvIndexToDOM

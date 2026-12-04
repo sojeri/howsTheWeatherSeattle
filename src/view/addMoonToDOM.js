@@ -1,55 +1,6 @@
 const addClass = require('./utils/addClass')
 const reportModuleLoaded = require('./utils/reportModuleLoaded')
-
-function isMoonVisible(moonriseStr, moonsetStr) {
-    const now = Date.now()
-    const rise = Date.parse(moonriseStr)
-    const set = Date.parse(moonsetStr)
-
-    // eg, set 10am, now 11am, rise 5pm
-    if (rise > set) {
-        const isMoonSet = set < now && now < rise
-        return !isMoonSet
-    }
-
-    // eg rise 10am, now 11am, set 5pm
-    const isMoonUp = rise < now && now < set
-    return isMoonUp
-}
-
-const phases = {
-    new: { shapeClass: 'new' },
-    waxingCrescent: { shapeClass: 'crescent', lightStartClass: 'right' },
-    firstQuarter: { shapeClass: 'half', lightStartClass: 'right' },
-    waxingGibbous: { shapeClass: 'gibbous', lightStartClass: 'right' },
-    full: { shapeClass: 'full' },
-    waningGibbous: { shapeClass: 'gibbous', lightStartClass: 'left' },
-    thirdQuarter: { shapeClass: 'half', lightStartClass: 'left' },
-    waningCrescent: { shapeClass: 'crescent', lightStartClass: 'left' },
-}
-
-function getPhase(phase, illumination) {
-    switch (phase) {
-        case 'Waxing Crescent':
-            return illumination < 10 ? phases.new : phases.waxingCrescent
-        case 'First Quarter':
-            return illumination < 35 ? phases.waxingCrescent : phases.firstQuarter
-        case 'Waxing Gibbous':
-            return illumination < 60 ? phases.firstQuarter : phases.waxingGibbous
-        case 'Full Moon':
-            return illumination < 85 ? phases.waxingGibbous : phases.full
-        case 'Waning Gibbous':
-            return illumination > 90 ? phases.full : phases.waningGibbous
-        case 'Last Quarter':
-            return illumination > 65 ? phases.waningGibbous : phases.thirdQuarter
-        case 'Waning Crescent':
-            return illumination > 40 ? phases.thirdQuarter : phases.waningCrescent
-        case 'New Moon':
-            return illumination > 15 ? phases.waningCrescent : phases.new
-        default:
-            throw new Error('unrecognized moon phase')
-    }
-}
+const { isMoonVisible, getPhase } = require('../data/moon')
 
 function addMoonToDOM(moonBlob) {
     const moonElement = document.getElementById('moon')
@@ -61,7 +12,7 @@ function addMoonToDOM(moonBlob) {
         addClass(moonElement, 'visible')
     }
 
-    reportModuleLoaded('moon')
+    reportModuleLoaded('moon', moonBlob)
 }
 
 module.exports = addMoonToDOM

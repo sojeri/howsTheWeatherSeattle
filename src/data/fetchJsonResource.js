@@ -21,7 +21,7 @@ function handleResponse(apiResponse) {
 function checkResponseBody(apiResponseBlob, isHealthyApiResponseCallback, successCallback, failureCallback, startTime) {
     const next = () => {
         return isHealthyApiResponseCallback(apiResponseBlob)
-            ? successCallback(apiResponseBlob, startTime)
+            ? successCallback(apiResponseBlob, undefined /* errors */, startTime)
             : failureCallback()
     }
 

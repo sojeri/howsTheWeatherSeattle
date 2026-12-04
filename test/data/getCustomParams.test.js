@@ -1,7 +1,88 @@
 const assert = require('assert')
 const sinon = require('sinon')
+const { santizeBool, sanitizeUnit, sanitizeNum } = require('../../src/data/utils/sanitizers')
 const getCustomParams = require('../../src/data/getCustomParams')
 const windowModule = require('../../src/data/utils/getWindowLocation')
+
+describe('sanitizers used by getCustomParams', () => {
+    const defaultNullValueReturn = 'null-value-return'
+    describe('sanitizeNum', () => {
+        it('returns most number-like string inputs', () => {
+            const supportedCases = [
+                ['1', 1],
+                ['3.14159', 3.14159],
+                ['480', 480],
+                ['-480', -480],
+                ['-3.14159', -3.14159],
+                ['-1', -1],
+            ]
+            supportedCases.forEach(supportedCase => {
+                const [input, expectedResult] = supportedCase
+                const result = sanitizeNum(input, defaultNullValueReturn)
+                assert.equal(result, expectedResult)
+            })
+        })
+        it('does NOT return numbers with commas (because of a `${num}` == inputStr) check', () => {
+            const someUnsupportedInputs = ['1,3', '1,300', '3,14159']
+            someUnsupportedInputs.forEach(value => {
+                const result = sanitizeNum(value, defaultNullValueReturn)
+                assert.equal(result, defaultNullValueReturn)
+            })
+        })
+        it('does not return non-number-like inputs', () => {
+            const someUnsupportedInputs = ['() => {}', 'forty-seven', 'seattle', '', 'true', undefined, null]
+            someUnsupportedInputs.forEach(value => {
+                const result = sanitizeNum(value, defaultNullValueReturn)
+                assert.equal(result, defaultNullValueReturn)
+            })
+        })
+    })
+    describe('sanitizeUnit', () => {
+        it('returns specific supported inputs', () => {
+            const metricStrResult = sanitizeUnit('metric', defaultNullValueReturn)
+            assert.equal(metricStrResult, 'metric')
+
+            const imperialStrResult = sanitizeUnit('imperial', defaultNullValueReturn)
+            assert.equal(imperialStrResult, 'imperial')
+        })
+        it('returns specified null value for all other cases', () => {
+            const someUnsupportedInputs = ['kelvin', 'centigrade', 'celsius', 'fahrenheit', '', undefined, null]
+            someUnsupportedInputs.forEach(value => {
+                const result = sanitizeUnit(value, defaultNullValueReturn)
+                assert.equal(result, defaultNullValueReturn)
+            })
+        })
+    })
+    describe('sanitizeBool', () => {
+        it('returns true for specific truthy inputs', () => {
+            const supportedTruthyInputs = ['true', '1']
+            supportedTruthyInputs.forEach(value => {
+                const result = santizeBool(value, defaultNullValueReturn)
+                assert.equal(result, true)
+            })
+
+            const unsupportedTruthyVal = santizeBool('truthy', defaultNullValueReturn)
+            assert.notEqual(unsupportedTruthyVal, true)
+        })
+        it('returns false for specific falsy inputs', () => {
+            const supportedFalsyInputs = ['false', '0']
+            supportedFalsyInputs.forEach(value => {
+                const result = santizeBool(value, defaultNullValueReturn)
+                assert.equal(result, false)
+            })
+
+            const unsupportedFalsyVal = santizeBool(null, defaultNullValueReturn)
+            assert.notEqual(unsupportedFalsyVal, false)
+        })
+        it('returns specified null value for all other cases', () => {
+            const someUnsupportedInputs = ['truthy', undefined, null, '']
+            someUnsupportedInputs.forEach(value => {
+                const result = santizeBool(value, defaultNullValueReturn)
+                assert.equal(result, defaultNullValueReturn)
+            })
+        })
+    })
+})
 
 describe('getCustomParams', () => {
     it('returns specified value for __country__ when present', () => {
@@ -26,6 +107,30 @@ describe('getCustomParams', () => {
         sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?units=potato' })
         const result = getCustomParams()
         assert.equal(result.units, 'imperial')
+        windowModule.getWindowLocation.restore()
+    })
+    it('returns specified supported value for __infoOpen__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?info=true' })
+        const result = getCustomParams()
+        assert.equal(result.infoOpen, true)
+        windowModule.getWindowLocation.restore()
+    })
+    it('returns `false` instead of unsupported specified value for __infoOpen__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?info=potato' })
+        const result = getCustomParams()
+        assert.equal(result.infoOpen, false)
+        windowModule.getWindowLocation.restore()
+    })
+    it('returns specified supported value for __forecastOpen__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?forecast=1' })
+        const result = getCustomParams()
+        assert.equal(result.forecastOpen, true)
+        windowModule.getWindowLocation.restore()
+    })
+    it('returns `false` instead of unsupported specified value for __forecastOpen__ when present', () => {
+        sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?forecast=potato' })
+        const result = getCustomParams()
+        assert.equal(result.forecastOpen, false)
         windowModule.getWindowLocation.restore()
     })
     it('returns specified numeric value for __lat/long__ when present', () => {
@@ -59,6 +164,12 @@ describe('getCustomParams', () => {
             sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
             const result = getCustomParams()
             assert.equal(result.units, 'imperial')
+            windowModule.getWindowLocation.restore()
+        })
+        it('returns false for infoOpen when not present', () => {
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            const result = getCustomParams()
+            assert.equal(result.infoOpen, false)
             windowModule.getWindowLocation.restore()
         })
         it('returns null for lat/long when not present', () => {

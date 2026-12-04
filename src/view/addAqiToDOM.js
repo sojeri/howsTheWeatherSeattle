@@ -15,7 +15,7 @@ function addAqiToDOM(blob) {
 
     document.getElementById('aqi-description').innerHTML = description
 
-    reportModuleLoaded('aqi')
+    reportModuleLoaded('aqi', blob)
 }
 
 module.exports = addAqiToDOM

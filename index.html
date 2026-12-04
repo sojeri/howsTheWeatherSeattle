@@ -31,6 +31,11 @@
                     <div id="spinner" class="flex">
                         <div id="drop"></div>
                     </div>
+                    <div class="loading-status">
+                        <div id="loaded-modules">Loaded: none</div>
+                        <div id="pending-modules">Pending: all weather data</div>
+                        <div id="location-status"></div>
+                    </div>
                 </div>
                 <div id="weather">
                     <!-- extra wrapper only to make collapsing weather vs skyline easier -->
@@ -182,7 +187,82 @@
                 </div>
             </div>
         </div>
-        <button id="forecast-trigger" onclick="window.toggleForecast()" tabindex="1">View Forecast</button>
+        <button
+            id="more-info-trigger"
+            onclick="window.toggle('more-info')"
+            tabindex="0"
+            class="frame-button"
+        >More Info</button>
+        <div id="more-info" class="display-none">
+            <div id="configuration">
+                <h3 class="label">Settings</h3>
+                <table>
+                    <tr id="config-zip" class="display-none">
+                        <th>Zip</th>
+                        <td id="config-zip-fetched"></td>
+                    </tr>
+                    <tr id="config-country" class="display-none">
+                        <th>Country</th>
+                        <td id="config-country-fetched"></td>
+                    </tr>
+                    <tr id="config-latitude" class="display-none">
+                        <th>Latitude</th>
+                        <td id="config-latitude-fetched"></td>
+                    </tr>
+                    <tr id="config-longitude" class="display-none">
+                        <th>Longitude</th>
+                        <td id="config-longitude-fetched"></td>
+                    </tr>
+                    <tr id="config-units" class="display-none">
+                        <th>Units</th>
+                        <td id="config-units-fetched"></td>
+                    </tr>
+                </table>
+            </div>
+            <div id="location-info">
+                <h3 class="label">Location details</h3>
+                <table>
+                    <tr>
+                        <th>Data retrieval error</th>
+                        <td id="location-error">None</td>
+                    </tr>
+                    <tr id="latitude" class="display-none">
+                        <th>Latitude</th>
+                        <td id="latitude-fetched"></td>
+                    </tr>
+                    <tr id="longitude" class="display-none">
+                        <th>Longitude</th>
+                        <td id="longitude-fetched"></td>
+                    </tr>
+                    <tr id="sunrise" class="display-none">
+                        <th>Sunrise</th>
+                        <td id="sunrise-fetched"></td>
+                    </tr>
+                    <tr id="sunset" class="display-none">
+                        <th>Sunset</th>
+                        <td id="sunset-fetched"></td>
+                    </tr>
+                    <tr id="moonrise" class="display-none">
+                        <th>Moonrise</th>
+                        <td id="moonrise-fetched"></td>
+                    </tr>
+                    <tr id="moonset" class="display-none">
+                        <th>Moonset</th>
+                        <td id="moonset-fetched"></td>
+                    </tr>
+                    <tr id="moon-phase" class="display-none">
+                        <th>Moon phase</th>
+                        <td id="moon-phase-fetched"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <button
+            id="forecast-trigger"
+            onclick="window.toggle('forecast')"
+            tabindex="0"
+            class="frame-button"
+        >View Forecast</button>
         <div id="forecast" class="display-none">
             <div id="forecast-1" class="forecast"></div>
             <div id="forecast-2" class="forecast"></div>

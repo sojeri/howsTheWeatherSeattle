@@ -3,6 +3,7 @@ const { WEATHER_ENDPOINT, FALLBACK_WEATHER, getWeatherUrl } = require('./weather
 const fetchJsonResource = require('./fetchJsonResource')
 const getCustomParams = require('./getCustomParams')
 const logError = require('./utils/logError')
+const reportModuleLoaded = require('../view/utils/reportModuleLoaded')
 
 let weatherURI = WEATHER_ENDPOINT
 
@@ -25,20 +26,25 @@ function isSuccessfulReponseBody(blob) {
     return blob.cod && blob.cod == 200
 }
 
+const addDefaultWeatherToDOM = blob => addWeatherToDOM(blob, { defaultLocation: true })
+
 function useFallbackWeather() {
     if (window.custom_location) {
         logError('Unrecognized zip code (or zip + country combination). Falling back to default weather params.')
-
         window.custom_location = false
         window.isMetric = false
 
-        return fetchJsonResource(WEATHER_ENDPOINT, addWeatherToDOM, useFallbackWeather, isSuccessfulReponseBody)
+        // reporting made up module to update loading details
+        // to call out falling back to default location
+        reportModuleLoaded('ope', {})
+
+        return fetchJsonResource(WEATHER_ENDPOINT, addDefaultWeatherToDOM, useFallbackWeather, isSuccessfulReponseBody)
     }
 
     logError(
         'Failed to retrieve default weather location data. Using fallback weather blob which does not reflect current weather conditions.'
     )
-    return addWeatherToDOM(FALLBACK_WEATHER)
+    return addWeatherToDOM(FALLBACK_WEATHER, { usingFallback: true })
 }
 
 module.exports = loadWeather
