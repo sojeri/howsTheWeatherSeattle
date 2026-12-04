@@ -52,6 +52,19 @@ p {
     }
 }
 
+@media all and (max-width: 399px) {
+    :root {
+        --frame-width: calc(100vw - 0.2rem);
+        --half-frame-width: calc(50vw - 0.1rem);
+        --base-width: calc(25vw - 0.05rem);
+        --light-position: 15vw;
+        --light-size: 12.5vw;
+    }
+    tr {
+        flex-flow: column nowrap;
+    }
+}
+
 :root {
     --wind-frame-size: calc(var(--frame-width) * 1.5);
     --weather-height: calc(var(--frame-width) / 5 * 4);
@@ -76,7 +89,7 @@ p {
     -moz-osx-font-smoothing: grayscale;
 }
 
-.frame-button {
+button {
     background: variables.$veryDarkGreyBlue;
     color: variables.$white;
     cursor: pointer;
@@ -85,7 +98,7 @@ p {
     font-weight: bold;
 }
 
-.frame-button:hover, .frame-button:focus {
+button:hover, button:focus {
     border: 0.1rem solid variables.$white;
     background: variables.$veryDarkGreyGreen;
     color: variables.$white;
@@ -99,6 +112,7 @@ p {
     display: flex;
     flex-flow: column nowrap;
     margin-top: calc(var(--frame-width) + var(--trigger-button-height));
+    padding: 0.2rem;
 }
 
 #forecast.display-none, #more-info.display-none {
