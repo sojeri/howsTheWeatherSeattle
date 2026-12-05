@@ -22,9 +22,32 @@
         <link rel="icon" type="image/jpeg" href="https://sojeri.github.io/favicon.jpg" />
         <script type="text/javascript" src="./dist/bundle.js"></script>
         <title>🐍 Jeri Sommers | 🌦 Enthusiast</title>
+        <style type="text/css">            
+            noscript {
+                position: absolute;
+                height: 100vh;
+                width: 100vw;
+                top: 0;
+                left: 0;
+                background: darkslategrey;
+                color: white;
+                font-family: 'Droid Sans', 'Verdana', sans-serif;
+                display: flex;
+                flex-flow: column nowrap;
+                box-sizing: border-box;
+                padding: 2rem;
+                text-align: center;
+            }
+        </style>
     </head>
-
     <body>
+        <noscript>
+            <h1>Sorry, this page requires JavaScript.</h1>
+            <p>
+                This page uses JavaScript to fetch and display weather data.
+                If you would like to experience this weather widget, please enable JavaScript or switch to a different web browser which allows it.
+            </p>
+        </noscript>
         <div class="frame flex">
             <div class="center">
                 <div id="loading">
@@ -223,8 +246,12 @@
                 <h3 class="label">Location details</h3>
                 <table>
                     <tr>
-                        <th>Data retrieval error</th>
+                        <th>Data retrieval debug info</th>
                         <td id="location-error">None</td>
+                    </tr>
+                    <tr>
+                        <th>UV index debug info</th>
+                        <td id="uv-error">None</td>
                     </tr>
                     <tr id="latitude" class="display-none">
                         <th>Latitude</th>

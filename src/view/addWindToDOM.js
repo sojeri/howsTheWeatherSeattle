@@ -1,4 +1,4 @@
-const addClass = require('./utils/addClass')
+const { addClassToElement, setInnerHtmlWhenElementFound } = require('../data/utils/dom')
 const getCardinalWindDirection = require('./utils/getCardinalWindDirection')
 
 function addWindSpeed(weatherElement, speed, noAnimations) {
@@ -7,23 +7,23 @@ function addWindSpeed(weatherElement, speed, noAnimations) {
 
     // TODO: styles-- add sideways falling objects if windSpeed > 30 (extreme)?
     if (speed > 20) {
-        addClass(weatherElement, 'wind-high')
+        addClassToElement(weatherElement, 'wind-high')
     } else if (speed > 10) {
-        addClass(weatherElement, 'wind-med')
+        addClassToElement(weatherElement, 'wind-med')
     } else if (speed > 0) {
-        addClass(weatherElement, 'wind-low')
+        addClassToElement(weatherElement, 'wind-low')
     }
 }
 
 function addWindDirection(weatherElement, windDegrees, noAnimations) {
-    let direction = getCardinalWindDirection(windDegrees)
-    document.getElementById('wind-direction').innerHTML = direction
+    const direction = getCardinalWindDirection(windDegrees)
+    setInnerHtmlWhenElementFound('wind-direction', direction)
     if (noAnimations) return
 
     if (direction && direction.indexOf('W') > -1) {
-        addClass(weatherElement, 'wind-west')
+        addClassToElement(weatherElement, 'wind-west')
     } else {
-        addClass(weatherElement, 'wind-east')
+        addClassToElement(weatherElement, 'wind-east')
     }
 }
 
@@ -31,7 +31,7 @@ function addWindDirection(weatherElement, windDegrees, noAnimations) {
 //       mi/hr should be a smaller number than km/hr, so something seems off with the API response
 function addWindToDOM(weatherElement, wind, isDataOnly) {
     if (!wind.speed && wind.speed !== 0) {
-        document.getElementByClass('wind').innerHTML = ''
+        setInnerHtmlWhenElementFound('wind', '')
         return
     }
 

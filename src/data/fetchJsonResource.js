@@ -1,5 +1,5 @@
 const logError = require('./utils/logError')
-const { subscribe, unsubscribe, getRandomIdentifier } = require('./DOMutils')
+const { subscribe, unsubscribe, getRandomIdentifier } = require('./utils/localStorage')
 
 function fetchJsonResource(URI, successCallback, failureCallback, isHealthyResponseCallback, headers) {
     let startTime = Date.now()

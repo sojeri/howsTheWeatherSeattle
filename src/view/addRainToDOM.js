@@ -1,8 +1,8 @@
-const addClass = require('./utils/addClass')
+const { addClassToElement } = require('../data/utils/dom')
 const weather = require('./utils/weatherTypes')
 
 function addRainToDOM(weatherElement, baseWeatherType, rainLevel) {
-    addClass(weatherElement, 'isFalling')
+    addClassToElement(weatherElement, 'isFalling')
 
     if (baseWeatherType == weather.snow) {
         require('./styles/rain-like-weather/snowFalling.scss')

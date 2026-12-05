@@ -1,4 +1,4 @@
-const { subscribe, unsubscribe, getRandomIdentifier } = require('../data/DOMutils')
+const { subscribe, unsubscribe, getRandomIdentifier } = require('../data/utils/localStorage')
 const logError = require('../data/utils/logError')
 
 const SELF_CLOSING_ELEMENTS = {

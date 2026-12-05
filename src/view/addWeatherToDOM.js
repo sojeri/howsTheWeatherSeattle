@@ -1,4 +1,4 @@
-const addClass = require('./utils/addClass')
+const domUtils = require('../data/utils/dom')
 const addCloudsToDOM = require('./addCloudsToDOM')
 const addRainToDOM = require('./addRainToDOM')
 const addWeatherDataToDOM = require('./addWeatherDataToDOM')
@@ -9,18 +9,16 @@ const weather = require('./utils/weatherTypes')
 const reportModuleLoaded = require('./utils/reportModuleLoaded')
 
 function addWeatherToDOM(blob, errorInfo) {
-    handleCustomLocations(blob)
-
-    const weatherElement = document.getElementById('weather')
+    const weatherElement = domUtils.getElement('weather')
     require('./styles/sun-and-moon.scss')
 
     if (isGreatWheelOpen(blob.dt, blob.timezone)) {
-        addClass(weatherElement, 'greatWheelOpen')
+        domUtils.addClassToElement(weatherElement, 'greatWheelOpen')
     }
 
     const { baseWeatherType, weatherModifier } = getWeatherClassName(blob.weather[0].id)
 
-    addClass(weatherElement, baseWeatherType)
+    domUtils.addClassToElement(weatherElement, baseWeatherType)
 
     let isWindSupported = false
     if (weather.isCloudy(baseWeatherType)) {
@@ -36,12 +34,13 @@ function addWeatherToDOM(blob, errorInfo) {
 
     const isNight = blob.dt < blob.sys.sunrise || blob.dt > blob.sys.sunset
     if (isNight) {
-        addClass(weatherElement, 'night')
+        domUtils.addClassToElement(weatherElement, 'night')
         require('./styles/night.scss')
     }
 
     addWeatherDataToDOM(blob.main)
 
+    updateWindowStatus(blob, isNight)
     reportModuleLoaded('weather', blob, errorInfo)
 }
 
@@ -50,7 +49,10 @@ function addWeatherToDOM(blob, errorInfo) {
  * the moon API request needs lat/long values, which aren't
  * available until the weather API returns them.
  */
-function handleCustomLocations(blob) {
+function updateWindowStatus(blob, isNight) {
+    window.initial_load_complete = true
+    window.is_uv_required = !isNight
+
     if (window.custom_location) {
         window.latitude = blob.coord.lat
         window.longitude = blob.coord.lon

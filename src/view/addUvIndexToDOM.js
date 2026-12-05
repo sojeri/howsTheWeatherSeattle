@@ -1,3 +1,4 @@
+const { addClassWhenElementFound, setInnerHtmlWhenElementFound } = require('../data/utils/dom')
 const reportModuleLoaded = require('./utils/reportModuleLoaded')
 
 function getUvIndexDescription(uv) {
@@ -8,20 +9,20 @@ function getUvIndexDescription(uv) {
     return 'Low'
 }
 
-function addUvIndexToDOM(blob) {
+function addUvIndexToDOM(blob, errorInfo) {
     const uv = blob.result?.uv
     const displayUv = Math.round(uv)
     const description = getUvIndexDescription(uv)
 
     // hide UV index if display value doesn't make sense
     if (Number.isNaN(displayUv)) {
-        document.getElementById('uv').classList.add('hidden')
+        addClassWhenElementFound('uv', 'hidden')
     } else {
-        document.getElementById('uv-value').innerHTML = displayUv
-        document.getElementById('uv-description').innerHTML = description
+        setInnerHtmlWhenElementFound('uv-value', displayUv)
+        setInnerHtmlWhenElementFound('uv-description', description)
     }
 
-    reportModuleLoaded('uv', blob)
+    reportModuleLoaded('uv', blob, errorInfo)
 }
 
 module.exports = addUvIndexToDOM

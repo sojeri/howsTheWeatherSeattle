@@ -8,16 +8,19 @@ function loadUvIndex() {
     if (window.custom_location) {
         if (window.location_saved) {
             uvIndexUri = getUvIndexUrl(window.latitude, window.longitude)
-            actuallyLoadUvIndex()
-        } else {
-            setTimeout(loadUvIndex, 100)
+            return actuallyLoadUvIndex()
         }
-    } else {
-        actuallyLoadUvIndex()
+    } else if (window.initial_load_complete) {
+        return actuallyLoadUvIndex()
     }
+    setTimeout(loadUvIndex, 100)
 }
 
 function actuallyLoadUvIndex() {
+    if (!window.is_uv_required) {
+        return addUvIndexToDOM({}, { notRequired: true, reason: 'no UV at night' })
+    }
+
     fetchJsonResource(uvIndexUri, addUvIndexToDOM, useFallbackAqi, isSuccessfulReponseBody, {
         'x-access-token': 'openuv-ja7rrlz51o9am-io',
         'Content-Type': 'application/json',

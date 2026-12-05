@@ -24,7 +24,7 @@ const FALLBACK_WEATHER = {
 }
 // alt
 // {"coord":{"lon":-75.5497,"lat":6.2771},"weather":[{"id":701,"main":"Mist","description":"mist","icon":"50n"}],"base":"stations","main":{"temp":67.37,"feels_like":67.51,"temp_min":66.72,"temp_max":68.5,"pressure":1016,"humidity":79,"sea_level":1016,"grnd_level":798},"visibility":1700,"wind":{"speed":4.61,"deg":20},"clouds":{"all":75},"dt":1796345860,"sys":{"type":2,"id":2135506,"country":"CO","sunrise":1796295530,"sunset":1796337934},"timezone":-18000,"id":3688889,"name":"Berlín","cod":200}
-const NEW_FALLBACK_WEATHER = {
+const _FALLBACK_WEATHER = {
     base: 'stations',
     clouds: {
         all: 100,

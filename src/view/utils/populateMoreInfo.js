@@ -1,10 +1,11 @@
-const getCustomParams = require("../../data/getCustomParams")
+const getCustomParams = require('../../data/getCustomParams')
+const { setInnerHtmlWhenElementFound } = require('../../data/utils/dom')
 
 /**
  * adds stuff to the DOM -- in a specific pattern
  * @param {*} what the text to add to the element at DOM ID (`where`)
  * @param {*} where a DOM ID with a matching `ID-fetched` element controlling visibility
-*/
+ */
 function addToDom(what, where) {
     if (what === undefined || what === null) return
 
@@ -21,10 +22,10 @@ function addToDom(what, where) {
 
 /**
  * convert a raw ISO time string from the sunrise/sunset API into a friendlier display value
- * 
- * eg, `"2026-01-15T08:01:05+01:00"`  
+ *
+ * eg, `"2026-01-15T08:01:05+01:00"`
  * to something like `"2026.1.15 8:01am"`
-*/
+ */
 function getFriendlyDateTime(str) {
     if (str === undefined || str.length === 0) return null
 
@@ -56,14 +57,25 @@ function populateLocation(data) {
     addToDom(getFriendlyDateTime(moon.moonrise), 'moonrise')
     addToDom(getFriendlyDateTime(moon.moonset), 'moonset')
     addToDom(moon.moon_phase, 'moon-phase')
-    
+
     const weather = data.weather
     addToDom(weather.coord.lat ?? moon.lat, 'latitude')
     addToDom(weather.coord.lon ?? moon.lng, 'longitude')
 }
 
+function handleUvApiErrors(errorInfo) {
+    if (errorInfo === undefined) return
+
+    if (errorInfo.notRequired) {
+        setInnerHtmlWhenElementFound(
+            'uv-error',
+            '<p>UV index fetching was skipped, because it is after sunset at this location. If there is UV light after sunset, you might be in a club.</p>'
+        )
+    }
+}
+
 /** populates detailed error info if the main weather API call experiences issues */
-function handleErrors(errorInfo) {
+function handleMainApiErrors(errorInfo) {
     if (errorInfo === undefined) return
 
     const errorElement = document.getElementById('location-error')
@@ -75,8 +87,7 @@ function handleErrors(errorInfo) {
     }
 
     if (errorInfo.usingFallback) {
-        errorElement.innerHTML =
-            `<p>Failed to fetch any current weather (including for default location). This usually indicates one of two things: 1, my free API usage is too high and the request for data was rejected, or 2, you're having internet connectivity issues. For the current display, a fallback weather blob was used. It should have somewhat nonsensical data like 52F and snowing.</p><p>Feel free to open the browser console to further debug the API errors. API limit errors look like: <pre>Error: Unhealthy response returned by API.<br />Response code: 403.</pre>or<pre>Daily API quota exceeded. Add billing details...</pre>Internet connectivity issues look like:<pre>NetworkError when attempting to fetch resource.</pre>or<pre>Cross-Origin Request Blocked:<br />The Same Origin Policy disallows<br />reading the remote resource at<br />https://api.openuv.io/api/v1/...<br />(Reason: CORS request did not succeed).<br />Status code: (null).</pre></p>`
+        errorElement.innerHTML = `<p>Failed to fetch any current weather (including for default location). This usually indicates one of two things: 1, my free API usage is too high and the request for data was rejected, or 2, you're having internet connectivity issues. For the current display, a fallback weather blob was used. It should have somewhat nonsensical data like 52F and snowing.</p><p>Feel free to open the browser console to further debug the API errors. API limit errors look like: <pre>Error: Unhealthy response returned by API.<br />Response code: 403.</pre>or<pre>Daily API quota exceeded. Add billing details...</pre>Internet connectivity issues look like:<pre>NetworkError when attempting to fetch resource.</pre>or<pre>Cross-Origin Request Blocked:<br />The Same Origin Policy disallows<br />reading the remote resource at<br />https://api.openuv.io/api/v1/...<br />(Reason: CORS request did not succeed).<br />Status code: (null).</pre></p>`
     }
 
     errorElement.classList.remove('display-none')
@@ -89,8 +100,8 @@ function handleErrors(errorInfo) {
 function populateMoreInfo(data) {
     populateSettings()
     populateLocation(data)
-
-    handleErrors(data.weather.localErrors)
+    handleUvApiErrors(data.uv.localErrors)
+    handleMainApiErrors(data.weather.localErrors)
 }
 
 module.exports = populateMoreInfo

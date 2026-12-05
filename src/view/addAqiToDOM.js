@@ -1,3 +1,4 @@
+const { setInnerHtmlWhenElementFound } = require('../data/utils/dom')
 const reportModuleLoaded = require('./utils/reportModuleLoaded')
 
 // TODO: handle known AQI calcs
@@ -13,7 +14,7 @@ function addAqiToDOM(blob) {
     const aqi = blob.list[0].main.aqi
     const description = getAqiDescription(aqi)
 
-    document.getElementById('aqi-description').innerHTML = description
+    setInnerHtmlWhenElementFound('aqi-description', description)
 
     reportModuleLoaded('aqi', blob)
 }

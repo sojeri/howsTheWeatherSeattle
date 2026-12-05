@@ -1,5 +1,5 @@
 const getCustomParams = require('../../data/getCustomParams')
-const addClass = require('./addClass')
+const domUtils = require('../../data/utils/dom')
 const populateMoreInfo = require('./populateMoreInfo')
 
 const moduleLoadTime = Date.now()
@@ -8,7 +8,7 @@ const minLoadTimeInMs = 500
 
 function removeLoadingPanel() {
     const next = () => {
-        addClass(document.getElementById('loading'), 'loaded')
+        domUtils.addClassWhenElementFound('loading', 'loaded')
     }
     const msSinceModuleLoad = Date.now() - moduleLoadTime
     if (msSinceModuleLoad >= minLoadTimeInMs) {
@@ -18,23 +18,42 @@ function removeLoadingPanel() {
     }
 }
 
+function reportLoadingStatus(loadedModuleNames, pendingModuleNames) {
+    const loadedModulesStatus = `Loaded: ${loadedModuleNames.join(', ')}`
+    const pendingModulesStatus = `Pending: ${pendingModuleNames.join(', ')}`
+    let locationStatusSting = 'Loading data for: '
+    const params = getCustomParams()
+    if (window.custom_location && params !== undefined) {
+        if (params.latitude && params.longitude) {
+            locationStatusSting += `latitude: ${params.latitude}, longtitude ${params.longitude}`
+        } else {
+            locationStatusSting += `${params.zip}, ${params.country}`
+        }
+    } else {
+        locationStatusSting += 'default location'
+    }
+
+    domUtils.setInnerTextWhenElementFound('loaded-modules', loadedModulesStatus)
+    domUtils.setInnerTextWhenElementFound('pending-modules', pendingModulesStatus)
+    domUtils.setInnerTextWhenElementFound('location-status', locationStatusSting)
+}
+
 let loadedModules = { weather: false, moon: false }
 const moduleData = {}
 
 const REQUIRED_MODULES = [
-    'weather', 'moon', 'aqi', 'uv',
+    'weather',
+    'moon',
+    'aqi',
+    'uv',
     // 'infinite-loading',
 ]
 
 function reportModuleLoaded(moduleName, blob, errors) {
-    const loadedStatus = document.getElementById('loaded-modules')
-    const pendingStatus = document.getElementById('pending-modules')
-    const locationStatus = document.getElementById('location-status')
-    
     loadedModules[moduleName] = true
     moduleData[moduleName] = blob
     moduleData[moduleName].localErrors = errors
-    
+
     let fullyLoaded = true
     const loadedModuleNames = []
     const pendingModuleNames = []
@@ -46,27 +65,11 @@ function reportModuleLoaded(moduleName, blob, errors) {
             pendingModuleNames.push(module)
         }
     })
-    
-    if (fullyLoaded) {
-        populateMoreInfo(moduleData)
-        removeLoadingPanel()
-        return
-    }
-    
-    loadedStatus.innerText = `Loaded: ${ loadedModuleNames.join(', ') }`
-    pendingStatus.innerText = `Pending: ${ pendingModuleNames.join(', ') }`
-    let locationStatusSting = 'Loading data for: '
-    const params = getCustomParams()
-    if (window.custom_location && params !== undefined) {
-        if (params.latitude && params.longitude) {
-            locationStatusSting += `latitude: ${ params.latitude }, longtitude ${ params.longitude }`
-        } else {
-            locationStatusSting += `${ params.zip }, ${params.country }`
-        }
-    } else {
-        locationStatusSting += 'default location'
-    }
-    locationStatus.innerText = locationStatusSting;
+
+    if (!fullyLoaded) return reportLoadingStatus(loadedModuleNames, pendingModuleNames)
+
+    populateMoreInfo(moduleData)
+    removeLoadingPanel()
 }
 
 module.exports = reportModuleLoaded
