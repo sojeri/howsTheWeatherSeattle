@@ -1,4 +1,4 @@
-const addMoonToDOM = require('../view/addMoonToDOM')
+const { addSunMoonStarsToDOM } = require('../view/addSunMoonStarsToDOM')
 const { MOON_ENDPOINT, FALLBACK_MOON, getMoonUrl } = require('./weatherAPIs')
 const fetchJsonResource = require('./fetchJsonResource')
 const logError = require('./utils/logError')
@@ -21,10 +21,10 @@ function loadMoon() {
 function actuallyLoadMoon() {
     fetchJsonResource(
         moonUri,
-        addMoonToDOM,
+        addSunMoonStarsToDOM,
         () => {
             logError('Failed to retrieve moon data. Using fallback blob which does not reflect current state.')
-            addMoonToDOM(FALLBACK_MOON)
+            addSunMoonStarsToDOM(FALLBACK_MOON)
         },
         blob => blob !== undefined
     )

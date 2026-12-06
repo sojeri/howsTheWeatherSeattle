@@ -216,6 +216,10 @@ button:hover, button:focus {
     box-sizing: border-box;
 }
 
+.transition-slow {
+    transition: background 5s;
+}
+
 .clouds,
 .rain,
 .snow {
@@ -243,3 +247,4 @@ button:hover, button:focus {
 .temperatures h2 {
     margin: 0;
 }
+

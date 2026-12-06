@@ -43,6 +43,7 @@ const moduleData = {}
 
 const REQUIRED_MODULES = [
     'weather',
+    'sunlight',
     'moon',
     'aqi',
     'uv',

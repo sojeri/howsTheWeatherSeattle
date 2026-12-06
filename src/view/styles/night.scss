@@ -1,7 +1,7 @@
 @use "sass:math";
 @use './variables';
 
-.night {
+#weather.night {
     background: variables.$nightBgColor;
 
     .cloud, .puff, .cloud:after, .puff:after {
@@ -31,12 +31,22 @@
             background: variables.$smokeNightColor;
         }
     }
+
+    .star {
+        z-index: variables.$backgroundWeather;
+        position: absolute;
+        box-shadow: 0 0 1px 1px variables.$white;
+    }
+
+    .star-1, .star-2, .star-3 {
+        box-shadow: 0 0 1.5px 1.5px variables.$white;
+    }
 }
 
 @mixin stars() {
     @for $i from 1 through 30 {
         $name: star + '-' + $i;
-    
+        
         .#{$name} {
             top: math.random(100) * 1%;
             left: math.random(100) * 1%;
@@ -44,10 +54,47 @@
     }
 }
 
-.star {
-    z-index: variables.$backgroundWeather;
-    position: absolute;
-    box-shadow: 0 0 1px 1px #fff;
+#weather.night.blue-hour {
+    background: variables.$blueHourBgColor;
+    
+    .star {
+        opacity: 0;
+    }
+    
+    .star-1, .star-2, .star-3 {
+        opacity: 1;
+        box-shadow: 0 0 1px 1px variables.$white;
+    }
+
+    .star-4, .star-5 {
+        opacity: 1;
+        box-shadow: 0 0 0.5px 0.5px variables.$white;
+    }
+}
+
+#weather.night {
+    &.sunrise:not(.isFalling), &.sunset:not(.isFalling) {
+        background: variables.$sunriseNight;
+
+       &:not(.mist):not(.smoke) {
+            .cloud,
+            .puff,
+            .cloud:after,
+            .puff:after {
+                background: variables.$cloudSunriseNightColor;
+            }
+       }
+    }
+    &.sunrise {
+        .star {
+            opacity: 0;
+        }
+    }
+    &.sunset {
+        .star-1, .star-2, .star-3, .star-4, .star-5 {
+            opacity: 1;
+        }
+    }
 }
 
 @include stars();

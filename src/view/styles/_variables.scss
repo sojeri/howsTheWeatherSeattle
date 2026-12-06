@@ -27,19 +27,28 @@ $absoluteForegroundLayer: 8;
 // raw colors
 $darkBrown: #836; // TODO: consider color for falling sideways objects
 $red: #f36;
+$lightestOrange: #fa53;
+$lighterOrange: #fa59;
+$lightOrange: #fa5;
 $orange: #f86; // TODO: consider color for falling sideways objects
 $yellow: #fc6;
 $green: #3f6;
 $darkGreen: #0a3; // TODO: consider color for falling sideways objects
 $brightLightBlue: #3cf;
+$brighterBlue: #23a0ff;
 $dullLightBlue: #69f;
+$lighterBlue: #69fc;
 $dullBlue: #29c;
 $lightPurple: #96f;
+$lighterPurple: #96f9;
+$lightestPurple: #96f3;
 $purplePink: #e2f;
+$lightPink: #e8f;
 $black: #000;
 $veryDarkGreyGreen: #012;
 $veryDarkGreyBlue: #136;
 $darkGrey: #333;
+$darkGreyBlue: #13b;
 $darkGreyGreen: #345;
 $lessDarkGrey: #444;
 $lessDarkGreyGreen: #456;
@@ -57,6 +66,12 @@ $cloudyDayBgColor: $lightGreyBlue;
 
 // NIGHT
 $nightBgColor: $veryDarkGreyBlue;
+$blueHourBgColor: $darkGreyBlue;
+
+// SUNRISE / SUNSET
+$sunriseNight: linear-gradient($blueHourBgColor, $lightPurple, $lightOrange);
+$sunriseDay: linear-gradient($lighterOrange, $lighterPurple, $lighterBlue, $brighterBlue);
+$sunriseCloudyDay: linear-gradient($lightestOrange, $lightestPurple, $lightGreyBlue);
 
 // CLOUDS
 $lightCloudDayColor: rgba(255, 255, 255, 0.7);
@@ -64,7 +79,12 @@ $lightCloudNightColor: rgba(150, 150, 150, 0.7);
 $lightCloudTransforms: scale(0.7) translateY(-30%);
 $cloudDayColor: rgba(255, 255, 255, 0.8);
 $cloudNightColor: rgba(150, 150, 150, 0.8);
+$cloudSunriseNightColor: linear-gradient($lightCloudNightColor, $lightCloudNightColor, $lighterOrange);
 $heavyCloudDayColor: rgba(255, 255, 255, 0.9);
+// TODO: make sky less blue on heavy clouds, then clouds more angry
+// $heavyCloudDayBaseColor: rgba(255, 255, 255, 0.9);
+// $heavyCloudDayAltColor: rgba(150, 150, 150, 0.8);
+// $heavyCloudDayColor: linear-gradient($heavyCloudDayBaseColor, $heavyCloudDayAltColor, $heavyCloudDayBaseColor);
 $heavyCloudNightColor: rgba(150, 150, 150, 0.9);
 $heavyCloudTransforms: scale(1.6) translateY(-30%);
 
@@ -85,4 +105,5 @@ $heavyRainColor: rgba(100, 130, 255, 0.9);
 // SMOKE
 $smokeDayColor: rgba(200, 160, 120, 0.3);
 $smokeNightColor: rgba(150, 100, 50, 0.2);
+$smokeSunriseColor: rgba(150, 100, 50, 0.1);
 $smokeTransforms: translateX(-80px) translateY(30px) scaleY(2.5);

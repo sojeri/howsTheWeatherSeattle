@@ -2,7 +2,7 @@
 @use './clouds.scss';
 
 // TODO: add poison symbols? ☣︎ ☠️
-.smoke {
+#weather.smoke {
     .cloud,
     .puff,
     .cloud:after,
@@ -14,5 +14,19 @@
 
     #sun {
         opacity: 0.8;
+    }
+
+    #sun::after {
+        background: variables.$orange;
+        opacity: 0.6;
+    }
+}
+
+#weather.sunrise.smoke:not(.night), #weather.sunset.smoke:not(.night) {
+    .cloud,
+    .puff,
+    .cloud:after,
+    .puff:after {
+        background: variables.$smokeSunriseColor;
     }
 }

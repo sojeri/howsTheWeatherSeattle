@@ -51,12 +51,16 @@ function populateSettings() {
 
 /** populates some location/weather details for debugging purposes */
 function populateLocation(data) {
-    const moon = data.moon
-    addToDom(getFriendlyDateTime(moon.sunrise), 'sunrise')
-    addToDom(getFriendlyDateTime(moon.sunset), 'sunset')
-    addToDom(getFriendlyDateTime(moon.moonrise), 'moonrise')
-    addToDom(getFriendlyDateTime(moon.moonset), 'moonset')
-    addToDom(moon.moon_phase, 'moon-phase')
+    const sunlight = data.sunlight
+    addToDom(getFriendlyDateTime(sunlight.sunrise), 'sunrise')
+    addToDom(getFriendlyDateTime(sunlight.sunset), 'sunset')
+    addToDom(sunlight.localData.isBlueHour ? 'Yes' : 'No', 'blue-hour')
+    addToDom(sunlight.localData.isGoldenHour ? 'Yes' : 'No', 'golden-hour')
+
+    const moonlight = data.moon
+    addToDom(getFriendlyDateTime(moonlight.moonrise), 'moonrise')
+    addToDom(getFriendlyDateTime(moonlight.moonset), 'moonset')
+    addToDom(moonlight.moon_phase, 'moon-phase')
 
     const weather = data.weather
     addToDom(weather.coord.lat ?? moon.lat, 'latitude')

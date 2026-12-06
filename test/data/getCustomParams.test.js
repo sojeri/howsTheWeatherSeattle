@@ -148,32 +148,38 @@ describe('getCustomParams', () => {
         windowModule.getWindowLocation.restore()
     })
     describe('non presence in query params', () => {
-        it('returns `us` for country when not present', () => {
+        it('returns nothing when no params are present', () => {
             sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            const result = getCustomParams()
+            assert.equal(result, undefined)
+            windowModule.getWindowLocation.restore()
+        })
+        it('returns `us` for country when not present', () => {
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?units=metric' })
             const result = getCustomParams()
             assert.equal(result.country, 'us')
             windowModule.getWindowLocation.restore()
         })
         it('returns `98108` for zip when not present', () => {
-            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?units=metric' })
             const result = getCustomParams()
             assert.equal(result.zip, '98108')
             windowModule.getWindowLocation.restore()
         })
         it('returns `imperial` for units when not present', () => {
-            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?country=kr' })
             const result = getCustomParams()
             assert.equal(result.units, 'imperial')
             windowModule.getWindowLocation.restore()
         })
         it('returns false for infoOpen when not present', () => {
-            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?country=jp' })
             const result = getCustomParams()
             assert.equal(result.infoOpen, false)
             windowModule.getWindowLocation.restore()
         })
         it('returns null for lat/long when not present', () => {
-            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?' })
+            sinon.stub(windowModule, 'getWindowLocation').returns({ search: '?zip=12345' })
             const result = getCustomParams()
             assert.equal(result.latitude, null)
             assert.equal(result.longitude, null)

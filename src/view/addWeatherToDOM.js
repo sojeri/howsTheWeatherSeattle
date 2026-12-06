@@ -32,27 +32,21 @@ function addWeatherToDOM(blob, errorInfo) {
         addRainToDOM(weatherElement, baseWeatherType, weatherModifier)
     }
 
-    const isNight = blob.dt < blob.sys.sunrise || blob.dt > blob.sys.sunset
-    if (isNight) {
-        domUtils.addClassToElement(weatherElement, 'night')
-        require('./styles/night.scss')
-    }
-
     addWeatherDataToDOM(blob.main)
 
-    updateWindowStatus(blob, isNight)
+    updateWindowStatus(blob)
     reportModuleLoaded('weather', blob, errorInfo)
 }
 
 /**
- * extra handling for custom locations (via URL override).
- * the moon API request needs lat/long values, which aren't
- * available until the weather API returns them.
+ * extra handling to ensure module load prerequities are handled.
+ *
+ * most APIs require latitude/longtitude values to fetch data.
+ *
+ * if the weather location is based on a zip+country combo,
+ * then this weather API becomes the source of lat/long.
  */
-function updateWindowStatus(blob, isNight) {
-    window.initial_load_complete = true
-    window.is_uv_required = !isNight
-
+function updateWindowStatus(blob) {
     if (window.custom_location) {
         window.latitude = blob.coord.lat
         window.longitude = blob.coord.lon

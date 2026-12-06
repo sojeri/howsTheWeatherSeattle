@@ -23,7 +23,7 @@ const FALLBACK_WEATHER = {
     dt: 4,
 }
 // alt
-// {"coord":{"lon":-75.5497,"lat":6.2771},"weather":[{"id":701,"main":"Mist","description":"mist","icon":"50n"}],"base":"stations","main":{"temp":67.37,"feels_like":67.51,"temp_min":66.72,"temp_max":68.5,"pressure":1016,"humidity":79,"sea_level":1016,"grnd_level":798},"visibility":1700,"wind":{"speed":4.61,"deg":20},"clouds":{"all":75},"dt":1796345860,"sys":{"type":2,"id":2135506,"country":"CO","sunrise":1796295530,"sunset":1796337934},"timezone":-18000,"id":3688889,"name":"Berlín","cod":200}
+// const _FALLBACK_WEATHER = {"coord":{"lon":-75.5497,"lat":6.2771},"weather":[{"id":701,"main":"Mist","description":"mist","icon":"50n"}],"base":"stations","main":{"temp":67.37,"feels_like":67.51,"temp_min":66.72,"temp_max":68.5,"pressure":1016,"humidity":79,"sea_level":1016,"grnd_level":798},"visibility":1700,"wind":{"speed":4.61,"deg":20},"clouds":{"all":75},"dt":1796345860,"sys":{"type":2,"id":2135506,"country":"CO","sunrise":1796295530,"sunset":1796337934},"timezone":-18000,"id":3688889,"name":"Berlín","cod":200}
 const _FALLBACK_WEATHER = {
     base: 'stations',
     clouds: {
@@ -91,6 +91,7 @@ const FALLBACK_MOON = {
     lng: -4.4203,
     sunrise: '2026-01-15T08:29:18+01:00',
     sunset: '2026-01-15T18:25:09+01:00',
+    // sunset: '2100-01-15T18:25:09+01:00',
     solar_noon: '2026-01-15T13:26:44+01:00',
     day_length: 35751,
     sun_status: 'normal',
@@ -108,20 +109,24 @@ const FALLBACK_MOON = {
         morning: {
             begin: '2026-01-15T08:11:54+01:00',
             end: '2026-01-15T09:08:17+01:00',
+            // end: '2100-01-15T09:08:17+01:00',
         },
         evening: {
             begin: '2026-01-15T17:46:10+01:00',
             end: '2026-01-15T18:42:33+01:00',
+            // end: '2100-01-15T18:42:33+01:00',
         },
     },
     blue_hour: {
         morning: {
             begin: '2026-01-15T08:01:05+01:00',
             end: '2026-01-15T08:11:54+01:00',
+            // end: '2100-01-15T08:11:54+01:00',
         },
         evening: {
             begin: '2026-01-15T18:42:33+01:00',
             end: '2026-01-15T18:53:22+01:00',
+            // end: '2100-01-15T18:53:22+01:00',
         },
     },
     solar_position: {
@@ -132,7 +137,8 @@ const FALLBACK_MOON = {
     },
     moonrise: '2026-01-15T06:01:54+01:00',
     moonset: '2026-01-15T15:14:23+01:00',
-    moon_phase: 'Waning Crescent',
+    // moonset: '2027-01-15T15s:14:23+01:00',
+    moon_phase: 'Waxing Crescent',
     moon_illumination: 10.62,
 }
 

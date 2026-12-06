@@ -29,14 +29,26 @@ function getElement(domId) {
 }
 
 function addClassToElement(domElement, className) {
+    if (Array.isArray(className)) {
+        return className.forEach(c => addClassToElement(domElement, c))
+    }
+
     domElement.classList.add(className)
 }
 
 function removeClassFromElement(domElement, className) {
+    if (Array.isArray(className)) {
+        return className.forEach(c => removeClassFromElement(domElement, c))
+    }
+
     domElement.classList.remove(className)
 }
 
 function toggleClassOnElement(domElement, className) {
+    if (Array.isArray(className)) {
+        return className.forEach(c => toggleClassOnElement(domElement, c))
+    }
+
     if (domElement.classList.has(className)) return removeClassFromElement(domElement, className)
     return addClassToElement(domElement, className)
 }

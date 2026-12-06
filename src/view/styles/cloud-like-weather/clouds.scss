@@ -40,6 +40,12 @@
     }
 }
 
+.sunrise, .sunset {
+    &.isFalling, &:not(.mist):not(.smoke) {
+        background: variables.$sunriseCloudyDay;
+    }
+}
+
 .cloud,
 .cloud:after {
     height: var(--base-width);

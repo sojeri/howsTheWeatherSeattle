@@ -2,7 +2,8 @@
 
 $sunPrimaryColor: yellow;
 $sunSecondaryColor: #fc0;
-$sunTertiaryColor: orange;
+$sunTertiaryColor: rgba(255, 165, 0, 1);
+$sunTertiaryColorTransparent: rgba(255, 165, 0, 0);
 
 $moonPrimaryColor: #334;
 $moonSecondaryColor: #aaa;
@@ -11,21 +12,45 @@ $moonPhaseLightOverlay: rgba(235, 235, 255, 0.8);
 $moonPhaseDarkOverlay: rgba(50, 50, 70, 0.8);
 $moonDefaultTransform: rotate(5deg);
 
-#sun, #moon {
+#sun, #moon, #sun::after {
     z-index: variables.$backgroundWeatherForeground;
     position: absolute;
-    top: var(--light-position);
-    left: var(--light-position);
     height: var(--light-size);
     width: var(--light-size);
     border-radius: 50%;
+}
+
+#sun, #moon {
+    top: var(--light-position);
+    left: var(--light-position);
     transform: $moonDefaultTransform;
+}
+
+#sun::after {
+    content: '';
+    z-index: variables.$backgroundWeatherForeground;
+    position: absolute;
+    height: var(--light-size);
+    width: var(--light-size);
+    border-radius: 50%;
+    background: $sunTertiaryColor;
+    opacity: 0;
+}
+
+.sunrise:not(.isFalling), .sunset:not(.isFalling) {
+    background: variables.$sunriseDay;
+    #sun {
+        top: calc(var(--frame-width) - var(--light-position) - (var(--light-size) * 1.5));
+    }
+
+    #sun::after {
+        opacity: .3;
+    }
 }
 
 #weather.night #sun {
     visibility: hidden;
 }
-
 
 #weather:not(.night) {
     #moon {

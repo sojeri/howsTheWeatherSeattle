@@ -1,19 +1,3 @@
-function isMoonVisible(moonriseStr, moonsetStr) {
-    const now = Date.now()
-    const rise = Date.parse(moonriseStr)
-    const set = Date.parse(moonsetStr)
-
-    // eg, set 10am, now 11am, rise 5pm
-    if (rise > set) {
-        const isMoonSet = set < now && now < rise
-        return !isMoonSet
-    }
-
-    // eg rise 10am, now 11am, set 5pm
-    const isMoonUp = rise < now && now < set
-    return isMoonUp
-}
-
 const phases = {
     new: { shapeClass: 'new' },
     waxingCrescent: { shapeClass: 'crescent', lightStartClass: 'right' },
@@ -48,7 +32,4 @@ function getPhase(phase, illumination) {
     }
 }
 
-module.exports = {
-    isMoonVisible,
-    getPhase,
-}
+module.exports = getPhase
