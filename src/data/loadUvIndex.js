@@ -5,13 +5,15 @@ const fetchJsonResource = require('./fetchJsonResource')
 let uvIndexUri = UV_INDEX_ENDPOINT
 
 function loadUvIndex() {
-    if (window.custom_location) {
-        if (window.location_saved) {
-            uvIndexUri = getUvIndexUrl(window.latitude, window.longitude)
+    if (window.initial_load_complete) {
+        if (window.custom_location) {
+            if (window.location_saved) {
+                uvIndexUri = getUvIndexUrl(window.latitude, window.longitude)
+                return actuallyLoadUvIndex()
+            }
+        } else {
             return actuallyLoadUvIndex()
         }
-    } else if (window.initial_load_complete) {
-        return actuallyLoadUvIndex()
     }
     setTimeout(loadUvIndex, 100)
 }
