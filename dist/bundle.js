@@ -1367,7 +1367,7 @@ function addToDom(what, where) {
  * to something like `"2026.1.15 8:01am"`
  */
 function getFriendlyDateTime(str) {
-    if (str === undefined || str.length === 0) return null
+    if (typeof(str) !== 'string' || str.length === 0) return null
 
     const date = new Date(Date.parse(str))
     return date.toLocaleString()
